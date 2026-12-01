@@ -20,6 +20,8 @@ services:
       - PULSE_SERVER=/mnt/wslg/PulseServer
       # WSL GPU (D3D12) — validated on day 3
       - LD_LIBRARY_PATH=/usr/lib/wsl/lib
+      - GALLIUM_DRIVER=d3d12
+      - MESA_D3D12_DEFAULT_ADAPTER_NAME=Intel
       # - LIBGL_ALWAYS_SOFTWARE=1   # fallback if GPU rendering fails
     devices:
       - /dev/dxg:/dev/dxg
