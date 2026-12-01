@@ -1,0 +1,39 @@
+name: physical-ai-amr
+
+services:
+  robotics-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: physical-ai-amr/robotics-dev:jazzy
+    container_name: robotics-dev
+    hostname: robotics-dev
+    stdin_open: true
+    tty: true
+    command: ["sleep", "infinity"]
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      # WSLg display
+      - DISPLAY=${DISPLAY:-:0}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+      - PULSE_SERVER=/mnt/wslg/PulseServer
+      # WSL GPU (D3D12) — validated on day 3
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
+      # - LIBGL_ALWAYS_SOFTWARE=1   # fallback if GPU rendering fails
+    devices:
+      - /dev/dxg:/dev/dxg
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg:/mnt/wslg
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+      - ../src:/home/ubuntu/ros2_ws/src
+      - ../config:/home/ubuntu/ros2_ws/config
+      - ros2_build:/home/ubuntu/ros2_ws/build
+      - ros2_install:/home/ubuntu/ros2_ws/install
+      - ros2_log:/home/ubuntu/ros2_ws/log
+
+volumes:
+  ros2_build:
+  ros2_install:
+  ros2_log:

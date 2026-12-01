@@ -1,0 +1,8 @@
+.git
+build/
+install/
+log/
+docs/
+**/__pycache__
+*.db3
+*.mcap
